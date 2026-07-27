@@ -94,6 +94,9 @@ class LLMConfig(YamlModel):
     timeout: int = 600
     context_length: Optional[int] = None  # Max input tokens
 
+    # Additional headers for providers like OpenRouter
+    extra_headers: Optional[dict[str, str]] = None
+
     # For Amazon Bedrock
     region_name: str = None
 

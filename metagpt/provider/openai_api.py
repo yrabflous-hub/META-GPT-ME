@@ -73,6 +73,8 @@ class OpenAILLM(BaseLLM):
 
     def _make_client_kwargs(self) -> dict:
         kwargs = {"api_key": self.config.api_key, "base_url": self.config.base_url}
+        if self.config.extra_headers:
+            kwargs["default_headers"] = self.config.extra_headers
 
         # to use proxy, openai v1 needs http_client
         if proxy_params := self._get_proxy_params():
